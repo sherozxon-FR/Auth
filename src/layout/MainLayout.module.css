@@ -1,0 +1,61 @@
+/* Konteyner butun ekran balandligini egallashi uchun */
+.container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8fafc;
+    /* Yumshoq fon rangi */
+}
+
+/* Asosiy kontent qismi */
+.mainContent {
+    flex: 1;
+    width: 100%;
+    max-width: 1280px;
+    /* Katta ekranlarda maksimal kenglik */
+    margin: 0 auto;
+    /* O'rtaga tekislash */
+    padding: 20px;
+    /* Standart masofa */
+    box-sizing: border-box;
+}
+
+/* Sahifalar almashayotganda chiqadigan animatsiya */
+.fadeEnter {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- RESPONSIVE MEDIA QUERIES --- */
+
+/* Planshetlar uchun (768px dan kichik) */
+@media (max-width: 768px) {
+    .mainContent {
+        padding: 15px;
+        /* Masofani biroz kamaytiramiz */
+    }
+}
+
+/* Mobil qurilmalar uchun (480px dan kichik) */
+@media (max-width: 480px) {
+    .mainContent {
+        padding: 10px;
+        /* Mobil ekranlarda maksimal darajada joyni tejaymiz */
+    }
+
+    .fadeEnter {
+        animation-duration: 0.3s;
+        /* Mobil qurilmalarda tezroq animatsiya yaxshi seziladi */
+    }
+}
