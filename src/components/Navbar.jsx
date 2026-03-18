@@ -1,7 +1,7 @@
 import { NavLink, Link } from "react-router-dom";
 import styles from "./Navbar.module.css";
 
-import Profile from "../pages/Profile";
+
 
 import { useContext } from "react";
 import { GlobalContext } from "../components/context/GlobalContext";
@@ -28,9 +28,7 @@ function Navbar() {
 
             {user ? (
                 <nav className={styles.nav}>
-                    <NavLink className={getLinkClass}>
-                      Wellcome
-                    </NavLink>
+                    {user ? `Welcome, ${user.email.split("@")[0]}` : "Welcome"}
 
                     <NavLink>
                         <img
